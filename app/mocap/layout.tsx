@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./mocap.css";
 
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", weight: ["400", "500", "600", "700"] });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["400", "500"] });
+// Mono text uses the site's own Geist Mono (app/layout.tsx). JetBrains Mono, the writeup's original, failed to download
+// at build time on Vercel (and once locally), which failed the whole build.
 
 export const metadata: Metadata = {
   title: "motion capture that works under occlusion",
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 
 // The writeup keeps its own look: everything under .xr is styled by mocap.css and nothing outside it is.
 export default function MocapLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <div className={`xr ${hanken.variable} ${jetbrains.variable}`}>{children}</div>;
+  return <div className={`xr ${hanken.variable}`}>{children}</div>;
 }

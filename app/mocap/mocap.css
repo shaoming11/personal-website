@@ -17,7 +17,7 @@
   --warn: #b45309;
 
   --font-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --col: 640px;          /* prose column */
   --wide: 900px;         /* figures may break out to this */
