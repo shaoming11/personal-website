@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Onest, Roboto_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, Hanken_Grotesk, Onest, Roboto_Mono } from 'next/font/google'
 import './globals.css'
 import { SmoothScroll } from '@/components/smooth-scroll'
 
@@ -11,6 +11,8 @@ const geistMono = Geist_Mono({
 })
 const onest = Onest({ variable: '--font-onest', subsets: ['latin'] })
 const robotoMono = Roboto_Mono({ variable: '--font-roboto-mono', subsets: ['latin'] })
+// The site's main type, the same face as the /mocap writeup.
+const hanken = Hanken_Grotesk({ variable: '--font-hanken', subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Shaoming Wu',
@@ -53,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${onest.variable} ${robotoMono.variable} bg-background`}>
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${onest.variable} ${robotoMono.variable} ${hanken.variable} bg-background`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `
           (function() {
@@ -66,7 +68,7 @@ export default function RootLayout({
           })();
         `}} />
       </head>
-      <body className="antialiased" style={{ fontFamily: "var(--font-onest)" }}>
+      <body className="antialiased" style={{ fontFamily: "var(--font-hanken), system-ui, sans-serif" }}>
         <SmoothScroll />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

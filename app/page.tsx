@@ -190,6 +190,9 @@ export default function AboutPage() {
         <a href={resumeHref} target="_blank" rel="noreferrer noopener" className="text-foreground">
           <span className="trace-underline trace-rest">resume</span>
         </a>
+        <Link href="/writings" className="text-foreground">
+          <span className="trace-underline trace-rest">writings</span>
+        </Link>
       </nav>
     </PageShell>
   )
