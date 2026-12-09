@@ -3,7 +3,7 @@ import { Hanken_Grotesk } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./mocap.css";
 
-const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", weight: ["400", "500", "600", "700"] });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });   // the variable font, as the site's own fonts are loaded
 // Mono text uses the site's own Geist Mono (app/layout.tsx). JetBrains Mono, the writeup's original, failed to download
 // at build time on Vercel (and once locally), which failed the whole build.
 
