@@ -8,7 +8,7 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" })
 // at build time on Vercel (and once locally), which failed the whole build.
 
 export const metadata: Metadata = {
-  title: "motion capture that works under occlusion",
+  title: "Motion capture that works under occlusion",
   description: "A video pipeline that turns one egocentric camera into 3D hands, objects and a replay in simulation, even when the hands are hidden.",
 };
 
