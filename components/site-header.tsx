@@ -54,7 +54,7 @@ function EmailButton() {
               // Flip to the cursor's left near the right edge so the box isn't clipped.
               ...(pos.x + 100 > window.innerWidth ? { right: window.innerWidth - pos.x + 14 } : { left: pos.x + 14 }),
               top: pos.y + 14,
-              fontFamily: "var(--font-roboto-mono), ui-monospace, Menlo, Consolas, monospace",
+              fontFamily: "var(--font-hanken), system-ui, -apple-system, sans-serif",
               fontSize: fs(13),
               lineHeight: 1.8,
             }}
@@ -187,7 +187,7 @@ export function PageShell({
   return (
     <div
       className={`bg-background text-foreground ${fit ? "min-h-dvh lg:[@media(min-height:800px)]:h-dvh lg:[@media(min-height:800px)]:overflow-hidden" : "min-h-screen pb-page"}`}
-      style={{ fontFamily: "var(--font-roboto-mono), ui-monospace, Menlo, Consolas, monospace", fontSize: fs(17), lineHeight: 2.4 }}
+      style={{ fontFamily: "var(--font-hanken), system-ui, -apple-system, sans-serif", fontSize: fs(17), lineHeight: 2.4 }}
     >
       <SiteHeader />
       <main className={`mx-auto w-full max-w-[1020px] px-gutter ${mainClassName}`}>

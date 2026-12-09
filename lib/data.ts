@@ -19,6 +19,19 @@ export const email = "s474wu@uwaterloo.ca"
 
 export const resumeHref = "/Shaoming%20Wu%20Resume.pdf"
 
+// ── Writings ──
+
+export type Writing = {
+  title: string
+  date: string // YYYY-MM-DD
+  href: string
+}
+
+// Newest first.
+export const writings: Writing[] = [
+  { title: "motion capture that works under occlusion", date: "2026-12-09", href: "/mocap" },
+]
+
 // ── Landing ──
 
 export type FeaturedProject = {
