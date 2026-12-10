@@ -3,16 +3,16 @@
 export type NavItem = { id: string; label: string; href: string }
 
 export const navItems: NavItem[] = [
-  { id: "experience", label: "experience", href: "/experience" },
-  { id: "projects", label: "projects", href: "/projects" },
+  { id: "experience", label: "Experience", href: "/experience" },
+  { id: "projects", label: "Projects", href: "/projects" },
 ]
 
 // ── Socials ──
 
 export const socials = [
-  { label: "linkedin", href: "https://linkedin.com/in/shaoming-wu" },
-  { label: "twitter", href: "https://x.com/shaomng" },
-  { label: "github", href: "https://github.com/shaoming11" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/shaoming-wu" },
+  { label: "Twitter", href: "https://x.com/shaomng" },
+  { label: "GitHub", href: "https://github.com/shaoming11" },
 ]
 
 export const email = "s474wu@uwaterloo.ca"
@@ -29,7 +29,7 @@ export type Writing = {
 
 // Newest first.
 export const writings: Writing[] = [
-  { title: "motion capture that works under occlusion", date: "2026-12-09", href: "/mocap" },
+  { title: "Motion capture that works under occlusion", date: "2026-12-09", href: "/mocap" },
 ]
 
 // ── Landing ──
@@ -87,7 +87,7 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     id: "magic-hour",
-    role: "software engineer",
+    role: "Software Engineer",
     company: "Magic Hour",
     description: "YC W24 AI video platform",
     category: "work",
@@ -95,7 +95,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: "watonomous",
-    role: "simulation developer",
+    role: "Simulation Developer",
     company: "WATonomous",
     description: "Simulating humanoids, training policies to manipulate deformable objects",
     category: "work",
@@ -103,7 +103,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: "hack-the-6ix",
-    role: "engineering director",
+    role: "Engineering Director",
     company: "Hack the 6ix",
     description: "Toronto's largest summer hackathon",
     category: "community",
@@ -111,7 +111,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: "roboflow",
-    role: "open-source",
+    role: "Open-Source Contributor",
     company: "Roboflow",
     description: "Contributions to computer vision tooling",
     category: "work",
@@ -119,7 +119,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: "hack-canada",
-    role: "organizer",
+    role: "Organizer",
     company: "Hack Canada",
     description: "Outreach executive for the student hackathon",
     category: "community",
@@ -127,7 +127,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: "altura-robotics",
-    role: "co-founder",
+    role: "Co-Founder",
     company: "Altura Robotics",
     description: "VEX nonprofit running tournaments and workshops",
     category: "community",
@@ -185,7 +185,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "the-brackey-way",
-    title: "the brackey way",
+    title: "The Brackey Way",
     description: "Sandwich-making VLA, built at the Battle of the Schools hackathon",
     image: "/projects/brackey-way.jpg",
     github: "https://github.com/shaoming11/thebracketway",
@@ -193,7 +193,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "hand-sim",
-    title: "hand sim",
+    title: "Hand Sim",
     description: "Shadow Hand unscrewing a bottle cap, parallel trained in MJX & MuJoCo",
     image: "/projects/hand-sim.gif",
     github: "https://github.com/shaoming11/hand-sim",
@@ -208,7 +208,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "the-matrix",
-    title: "the matrix",
+    title: "The Matrix",
     description: "Three ESP32 camera cars that navigate a maze as a swarm",
     image: "/projects/the-matrix.gif",
     github: "https://github.com/VedantSheel08/thematrix",

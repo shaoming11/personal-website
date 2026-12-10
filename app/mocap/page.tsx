@@ -1,9 +1,14 @@
 import Writeup from "./writeup.mdx";
+import Link from "next/link";
 import Toc from "@/components/mocap/Toc";
 
 export default function Page() {
   return (
     <main className="page">
+      <Link className="back" href="/">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5" /></svg>
+        Home
+      </Link>
       <header className="hero">
         <h1>Motion capture that works under occlusion</h1>
         <p className="dek">

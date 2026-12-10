@@ -39,10 +39,10 @@ function EmailButton() {
   return (
     <>
       <button type="button" onClick={copy} title={email} className="cursor-pointer">
-        <span className="trace-underline">email</span>
+        <span className="trace-underline">Email</span>
       </button>
       <span role="status" aria-live="polite" className="sr-only">
-        {visible ? "email copied" : ""}
+        {visible ? "Email copied" : ""}
       </span>
       {/* Portaled to body so position: fixed always tracks the viewport, whatever the ancestors do. */}
       {pos &&
@@ -59,7 +59,7 @@ function EmailButton() {
               lineHeight: 1.8,
             }}
           >
-            copied!
+            Copied!
           </span>,
           document.body,
         )}
@@ -74,7 +74,7 @@ export function SiteHeader() {
       style={{ fontSize: fs(16), lineHeight: 1.7 }}
     >
       <Link href="/">
-        <span className="trace-underline">shaoming wu</span>
+        <span className="trace-underline">Shaoming Wu</span>
       </Link>
       <nav aria-label="Social links" className="flex flex-wrap gap-x-stack-md">
         {socials.map((s) => (
@@ -99,7 +99,7 @@ export function BackLink() {
       <svg aria-hidden="true" style={{ width: fs(16), height: fs(16) }} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14 8H2M7 3 2 8l5 5" />
       </svg>
-      <span className="trace-underline">about</span>
+      <span className="trace-underline">About</span>
     </Link>
   )
 }

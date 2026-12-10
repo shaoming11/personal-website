@@ -4,7 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { PageShell } from "@/components/site-header"
-import { featuredProjects, resumeHref, type FeaturedProject } from "@/lib/data"
+import { featuredProjects, resumeHref, writings, type FeaturedProject } from "@/lib/data"
 import { fs } from "@/lib/utils"
 
 function Hi({ children }: { children: React.ReactNode }) {
@@ -38,7 +38,7 @@ function Org({ icon, href, children }: { icon: string; href: string; children: R
 
 function CodeIcon() {
   return (
-    <svg aria-hidden="true" style={{ width: fs(18), height: fs(18) }} viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" style={{ width: fs(18), height: fs(18) }} viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
       <path d="M6 5 2 9l4 4M12 5l4 4-4 4M10.5 3.5 7.5 14.5" />
     </svg>
   )
@@ -46,7 +46,7 @@ function CodeIcon() {
 
 function ArrowIcon() {
   return (
-    <svg aria-hidden="true" style={{ width: fs(14), height: fs(14) }} viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <svg aria-hidden="true" style={{ width: fs(14), height: fs(14) }} viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
       <path d="M2.5 10.5 10.5 2.5M4.5 2.5h6v6" />
     </svg>
   )
@@ -76,7 +76,7 @@ function ProjectTile({ item }: { item: FeaturedProject }) {
         target="_blank"
         rel="noreferrer noopener"
         aria-label={`${item.title} project`}
-        className="group/media relative block aspect-12/5 overflow-hidden bg-[#d9d9d9] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#cdcdcd] group-focus-within:bg-[#cdcdcd] dark:bg-[#2a2a2a] dark:group-hover:bg-[#333] dark:group-focus-within:bg-[#333]">
+        className="group/media relative block aspect-4/5 overflow-hidden bg-[#d9d9d9] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#cdcdcd] group-focus-within:bg-[#cdcdcd] dark:bg-[#2a2a2a] dark:group-hover:bg-[#333] dark:group-focus-within:bg-[#333]">
         {item.image && (
           <Image
             src={item.image}
@@ -128,11 +128,19 @@ function ProjectTile({ item }: { item: FeaturedProject }) {
 
 const headingLink = "block w-fit text-foreground"
 
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+// "2026-12-09" -> "Dec 9, 2026"
+function longDate(date: string) {
+  const [y, m, d] = date.split("-").map(Number)
+  return `${months[m - 1]} ${d}, ${y}`
+}
+
 export default function AboutPage() {
   const [exp, setExp] = useState(false)
 
   return (
-    <PageShell fit mainClassName="mt-page text-muted-foreground">
+    <PageShell mainClassName="mt-page text-muted-foreground">
       <p className="text-pretty">
         I&rsquo;m a <Hi>mechatronics</Hi> student at{" "}
         <Org icon="/icons/icon_uw_crest.png" href="https://uwaterloo.ca">
@@ -150,7 +158,7 @@ export default function AboutPage() {
           className={headingLink}
           style={{ fontSize: fs(16), lineHeight: 2 }}
         >
-          <span className="trace-underline trace-rest">projects</span>
+          <span className="trace-underline trace-rest">Projects</span>
         </Link>
         <div
           className="mt-stack-xs grid grid-cols-1 gap-x-stack-lg gap-y-stack-xl lg:grid-cols-3"
@@ -164,7 +172,7 @@ export default function AboutPage() {
 
       <section
         aria-label="Experience"
-        className="mt-stack-lg max-w-[640px]"
+        className="mt-stack-lg"
         onMouseEnter={() => setExp(true)}
         onMouseLeave={() => setExp(false)}
       >
@@ -175,7 +183,7 @@ export default function AboutPage() {
           onFocus={() => setExp(true)}
           onBlur={() => setExp(false)}
         >
-          <span className="trace-underline trace-rest">experience</span>
+          <span className="trace-underline trace-rest">Experience</span>
         </Link>
         <p className={`text-pretty transition-colors duration-300 ${exp ? "text-foreground/80" : "text-muted-foreground"}`}>
           Currently I&rsquo;m optimizing <Hi>diffusion models</Hi> at <Org icon="/icons/icon_mh.png" href="https://magichour.ai">Magic Hour</Org>{" "}
@@ -186,13 +194,29 @@ export default function AboutPage() {
         </p>
       </section>
 
+      {/* A section here while there are only a few posts; it gets its own page again at about three. */}
+      <section id="writings" aria-label="Writings" className="mt-stack-lg">
+        <h2 className="text-foreground" style={{ fontSize: fs(16), lineHeight: 2 }}>
+          Writings
+        </h2>
+        <ul>
+          {writings.map((w) => (
+            <li key={w.href}>
+              <Link href={w.href} className="flex items-baseline justify-between gap-stack-md text-foreground">
+                <span className="trace-underline trace-rest">{w.title}</span>
+                <time dateTime={w.date} className="shrink-0 text-muted-foreground tabular-nums">
+                  {longDate(w.date)}
+                </time>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <nav aria-label="Pages" className="mt-stack-lg flex flex-wrap gap-x-stack-md">
         <a href={resumeHref} target="_blank" rel="noreferrer noopener" className="text-foreground">
-          <span className="trace-underline trace-rest">resume</span>
+          <span className="trace-underline trace-rest">Resume</span>
         </a>
-        <Link href="/writings" className="text-foreground">
-          <span className="trace-underline trace-rest">writings</span>
-        </Link>
       </nav>
     </PageShell>
   )

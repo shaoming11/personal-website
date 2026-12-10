@@ -37,15 +37,15 @@ export default function ExperiencePage() {
         style={{ fontSize: fs(15), lineHeight: 1.6 }}
       >
         <FilterButton active={filter === "all"} onClick={() => setFilter("all")}>
-          all
+          All
         </FilterButton>
         <span aria-hidden="true">·</span>
         <FilterButton active={filter === "work"} onClick={() => setFilter("work")}>
-          work
+          Work
         </FilterButton>
         <span aria-hidden="true">·</span>
         <FilterButton active={filter === "community"} onClick={() => setFilter("community")}>
-          community
+          Community
         </FilterButton>
       </div>
 
@@ -78,7 +78,7 @@ export default function ExperiencePage() {
                   : "border border-t-0 border-foreground bg-background px-[9px] pb-[3px] pt-px text-[calc(var(--text-scale)*13px)] leading-[1.5] text-foreground"
               }
             >
-              {item.category}
+              {item.category === "work" ? "Work" : "Community"}
             </span>
             <div className="mt-stack-sm flex flex-col gap-stack-2xs">
               {item.github || item.demo ? (
