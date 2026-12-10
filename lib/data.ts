@@ -29,7 +29,7 @@ export type Writing = {
 
 // Newest first.
 export const writings: Writing[] = [
-  { title: "Motion capture that works under occlusion", date: "2026-12-09", href: "/mocap" },
+  { title: "Motion capture that works under occlusion", date: "2026-12-10", href: "/mocap" },
 ]
 
 // ── Landing ──
