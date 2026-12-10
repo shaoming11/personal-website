@@ -7,7 +7,8 @@ import { usePathname } from "next/navigation"
 import { email, navItems, socials } from "@/lib/data"
 import { fs } from "@/lib/utils"
 
-function EmailButton() {
+// `rest` keeps a faint underline showing before hover, as the home page's links do.
+export function EmailButton({ rest = false }: { rest?: boolean } = {}) {
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null)
   const visible = pos !== null
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -39,7 +40,7 @@ function EmailButton() {
   return (
     <>
       <button type="button" onClick={copy} title={email} className="cursor-pointer">
-        <span className="trace-underline">Email</span>
+        <span className={rest ? "trace-underline trace-rest" : "trace-underline"}>Email</span>
       </button>
       <span role="status" aria-live="polite" className="sr-only">
         {visible ? "Email copied" : ""}
