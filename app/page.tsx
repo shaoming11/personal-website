@@ -4,6 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { EmailButton } from "@/components/site-header"
+import { SnowToggle } from "@/components/snow"
 import { featuredProjects, resumeHref, socials, writings, type FeaturedProject } from "@/lib/data"
 import { fs } from "@/lib/utils"
 
@@ -180,6 +181,7 @@ export default function AboutPage() {
             <a href={resumeHref} target="_blank" rel="noreferrer noopener">
               <span className="trace-underline trace-rest">Resume</span>
             </a>
+            <SnowToggle />
           </nav>
         </header>
 

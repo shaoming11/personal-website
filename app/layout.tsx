@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Hanken_Grotesk, Onest, Roboto_Mono } from 'next/font/google'
 import './globals.css'
 import { SmoothScroll } from '@/components/smooth-scroll'
+import { Snow } from '@/components/snow'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({
@@ -71,6 +72,7 @@ export default function RootLayout({
       <body className="antialiased" style={{ fontFamily: "var(--font-hanken), system-ui, sans-serif" }}>
         <SmoothScroll />
         {children}
+        <Snow />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

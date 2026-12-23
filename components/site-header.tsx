@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { SnowToggle } from "@/components/snow"
 import { email, navItems, socials } from "@/lib/data"
 import { fs } from "@/lib/utils"
 
@@ -89,6 +90,7 @@ export function SiteHeader() {
           </a>
         ))}
         <EmailButton />
+        <SnowToggle />
       </nav>
     </header>
   )
