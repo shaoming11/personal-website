@@ -4,6 +4,7 @@ import { ProjectSlideshow } from "@/components/project-slideshow"
 import { EmailButton } from "@/components/site-header"
 import { projects, resumeHref, socials } from "@/lib/data"
 import { fs } from "@/lib/utils"
+import { KitadakeBackground } from "@/components/kitadake-background"
 
 function Hi({ children }: { children: React.ReactNode }) {
   return <span className="text-foreground">{children}</span>
@@ -50,7 +51,9 @@ export default function AboutPage() {
       className="min-h-screen bg-background px-gutter text-muted-foreground"
       style={{ fontFamily: "var(--font-hanken), system-ui, -apple-system, sans-serif", fontSize: fs(17), lineHeight: 1.75 }}
     >
-      <main className="mx-auto w-full max-w-[600px] pb-20 pt-[clamp(48px,10vh,88px)]">
+      {/* the mountain sits fixed behind the column */}
+      <KitadakeBackground />
+      <main className="relative z-[1] mx-auto w-full max-w-[600px] pb-20 pt-[clamp(48px,10vh,88px)]">
         <header className="flex flex-wrap items-baseline justify-between gap-x-7 gap-y-1.5">
           <h1 className="font-semibold tracking-[-0.01em] text-foreground" style={{ fontSize: fs(32), lineHeight: 1.2 }}>
             Shaoming Wu
