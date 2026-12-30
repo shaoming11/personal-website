@@ -43,7 +43,7 @@ const pages = [
 ]
 
 // The home page is one narrow column that fits about one screen: my name and the pages, a few
-// lines about me, a slideshow of projects, then my links.
+// lines about me, my links, then a slideshow of projects.
 export default function AboutPage() {
   return (
     <div
@@ -77,10 +77,7 @@ export default function AboutPage() {
           open-source to <Ext href="https://github.com/roboflow/supervision">Supervision</Ext> <Hi>(49k+ stars)</Hi> at <Org icon="/icons/icon_rb.webp" href="https://roboflow.com">Roboflow</Org>. Organized{" "}
           <Org icon="/icons/icon_hc.png" href="https://hackcanada.org">Hack Canada</Org> for <Hi>700+ participants</Hi>.
         </p>
-        <div className="mt-10">
-          <ProjectSlideshow items={slides} />
-        </div>
-        <nav aria-label="Links" className="mt-10 flex flex-wrap gap-x-5 gap-y-1 text-foreground" style={{ fontSize: fs(16) }}>
+        <nav aria-label="Links" className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-foreground" style={{ fontSize: fs(16) }}>
           {socials.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noreferrer noopener">
               <span className="trace-underline trace-rest">{s.label}</span>
@@ -91,6 +88,9 @@ export default function AboutPage() {
             <span className="trace-underline trace-rest">Resume</span>
           </a>
         </nav>
+        <div className="mt-6">
+          <ProjectSlideshow items={slides} />
+        </div>
       </main>
     </div>
   )
