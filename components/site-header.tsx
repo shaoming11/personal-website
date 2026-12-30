@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { email, navItems, socials } from "@/lib/data"
+import { email, navItems } from "@/lib/data"
 import { fs } from "@/lib/utils"
 
 // `rest` keeps a faint underline showing before hover, as the home page's links do.
@@ -65,32 +65,6 @@ export function EmailButton({ rest = false }: { rest?: boolean } = {}) {
           document.body,
         )}
     </>
-  )
-}
-
-export function SiteHeader() {
-  return (
-    <header
-      className="flex flex-wrap items-baseline justify-between gap-x-stack-lg gap-y-stack-2xs px-gutter pt-gutter text-foreground"
-      style={{ fontSize: fs(16), lineHeight: 1.7 }}
-    >
-      <Link href="/">
-        <span className="trace-underline">Shaoming Wu</span>
-      </Link>
-      <nav aria-label="Social links" className="flex flex-wrap gap-x-stack-md">
-        {socials.map((s) => (
-          <a
-            key={s.label}
-            href={s.href}
-            target={s.href.startsWith("http") ? "_blank" : undefined}
-            rel={s.href.startsWith("http") ? "noreferrer noopener" : undefined}
-          >
-            <span className="trace-underline">{s.label}</span>
-          </a>
-        ))}
-        <EmailButton />
-      </nav>
-    </header>
   )
 }
 
@@ -176,7 +150,7 @@ export function SectionsNav() {
 export function PageShell({
   children,
   nav,
-  mainClassName = "mt-page",
+  mainClassName = "pt-page",
   fit = false,
 }: {
   children: React.ReactNode
@@ -190,7 +164,6 @@ export function PageShell({
       className={`bg-background text-foreground ${fit ? "min-h-dvh lg:[@media(min-height:800px)]:h-dvh lg:[@media(min-height:800px)]:overflow-hidden" : "min-h-screen pb-page"}`}
       style={{ fontFamily: "var(--font-hanken), system-ui, -apple-system, sans-serif", fontSize: fs(17), lineHeight: 2.4 }}
     >
-      <SiteHeader />
       <main className={`mx-auto w-full max-w-[1020px] px-gutter ${mainClassName}`}>
         {nav}
         {children}
