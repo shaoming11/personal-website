@@ -31,6 +31,7 @@ function clockText(hours: number) {
 function SunClock({ hours, live, onChange, onReset }: { hours: number; live: boolean; onChange: (h: number) => void; onReset: () => void }) {
   const ref = useRef<SVGSVGElement>(null)
   const dragging = useRef(false)
+  const [open, setOpen] = useState(false)
   const pick = (e: React.PointerEvent) => {
     const r = ref.current!.getBoundingClientRect()
     const a = Math.atan2(e.clientX - (r.left + r.width / 2), -(e.clientY - (r.top + r.height / 2)))
@@ -42,7 +43,29 @@ function SunClock({ hours, live, onChange, onReset }: { hours: number; live: boo
   const sy = 32 - 23 * Math.cos(a)
   const up = sunAt(hours).elevation > 0
   return (
-    <div className="pointer-events-auto fixed right-3 bottom-3 z-40 flex items-center gap-2.5 rounded-[10px] bg-background/85 py-1.5 pr-1.5 pl-3 text-foreground backdrop-blur-sm select-none" style={{ fontSize: 12, lineHeight: 1.3 }}>
+    <div className="pointer-events-none fixed right-3 bottom-3 z-40 flex flex-col items-end gap-1.5 text-foreground" style={{ fontSize: 12, lineHeight: 1.3 }}>
+      {/* what the picture is: the story shows on hover, on keyboard focus, or on a tap */}
+      <div className="group pointer-events-auto relative">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-describedby="kitadake-about"
+          onClick={() => setOpen((o) => !o)}
+          onBlur={() => setOpen(false)}
+          className="cursor-help rounded-[10px] bg-background/85 px-3 py-1.5 text-muted-foreground underline decoration-dotted underline-offset-4 backdrop-blur-sm hover:text-foreground"
+        >
+          what am i looking at?
+        </button>
+        <p
+          id="kitadake-about"
+          role="tooltip"
+          className={`absolute right-0 bottom-full mb-2 w-[min(280px,calc(100vw-24px))] rounded-[10px] border border-foreground/15 bg-background px-3.5 py-3 text-pretty text-foreground shadow-lg transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 motion-reduce:transition-none ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+          style={{ fontSize: 13, lineHeight: 1.55 }}
+        >
+          This is Mount Kitadake, 3,193 m, the second-highest peak in Japan. In the summer, a couple of friends and I decided to climb it. It was an 8-hour nonstop hike and I burned 2,000 calories. Hardest thing I&rsquo;ve ever done.
+        </p>
+      </div>
+      <div className="pointer-events-auto flex items-center gap-2.5 rounded-[10px] bg-background/85 py-1.5 pr-1.5 pl-3 backdrop-blur-sm select-none">
       <div className="flex flex-col items-end">
         <span className="tabular-nums">{clockText(hours)}</span>
         {live ? (
@@ -94,6 +117,7 @@ function SunClock({ hours, live, onChange, onReset }: { hours: number; live: boo
         {/* the sun: filled while it is up, an outline at night */}
         <circle cx={sx} cy={sy} r="5" fill={up ? "#e8964a" : "var(--background)"} stroke={up ? "#e8964a" : "currentColor"} strokeWidth="1.3" />
       </svg>
+      </div>
     </div>
   )
 }
