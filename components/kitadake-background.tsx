@@ -42,8 +42,10 @@ function SunClock({ hours, live, onChange, onReset }: { hours: number; live: boo
   const sx = 32 + 23 * Math.sin(a)
   const sy = 32 - 23 * Math.cos(a)
   const up = sunAt(hours).elevation > 0
+  // Only where the margin beside the text column has room for it. On narrower screens it would cover
+  // the slideshow caption, so the page shows the terrain credit under the slideshow instead.
   return (
-    <div className="pointer-events-none fixed right-3 bottom-3 z-40 flex flex-col items-end gap-1.5 text-foreground" style={{ fontSize: 12, lineHeight: 1.3 }}>
+    <div className="pointer-events-none fixed right-3 bottom-3 z-40 hidden flex-col items-end gap-1.5 text-foreground lg:flex" style={{ fontSize: 12, lineHeight: 1.3 }}>
       {/* what the picture is: the story shows on hover, on keyboard focus, or on a tap */}
       <div className="group pointer-events-auto relative">
         <button

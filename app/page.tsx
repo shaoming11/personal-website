@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ProjectSlideshow } from "@/components/project-slideshow"
 import { EmailButton } from "@/components/site-header"
 import { projects, resumeHref, socials } from "@/lib/data"
+import { SITE } from "@/lib/kitadake/site"
 import { fs } from "@/lib/utils"
 import { KitadakeBackground } from "@/components/kitadake-background"
 
@@ -94,6 +95,12 @@ export default function AboutPage() {
         <div className="mt-6">
           <ProjectSlideshow items={slides} />
         </div>
+        {/* Required credit for the mountain's elevation data; wider screens have it beside the sun clock. */}
+        <p className="mt-10 text-center lg:hidden" style={{ fontSize: fs(12.5) }}>
+          <a href={SITE.credit.href} target="_blank" rel="noreferrer noopener" title={SITE.credit.text} className="hover:text-foreground">
+            terrain: 国土地理院
+          </a>
+        </p>
       </main>
     </div>
   )
