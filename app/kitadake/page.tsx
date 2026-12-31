@@ -42,30 +42,30 @@ export default function KitadakePreview() {
   if (!ready) return null
   return (
     <>
-      <KitadakeBackground palette={palette} freezeAt={freeze} hour={hour} className={bare ? "z-[2147483647] bg-background" : ""} />
+      <KitadakeBackground palette={palette} freezeAt={freeze} hour={hour} className={bare ? "z-(--z-overlay) bg-background" : ""} />
       {bare && <style>{"nextjs-portal{display:none}"}</style>}
       {!bare && (
-        <main className="relative z-[1] mx-auto w-full max-w-[600px] px-5 pt-24 pb-40 text-muted-foreground sm:px-0" style={{ fontSize: 16, lineHeight: 1.7 }}>
+        <main className="relative z-(--z-content) mx-auto w-full max-w-column px-gutter py-page text-body text-muted-foreground">
           <p className="text-pretty">
             <span className="text-foreground">Kitadake background preview.</span> The view from the bench yard of Kata-no-koya, 3,010 m, toward Mount Fuji {SITE.fuji.distanceKm} km away at
             bearing {SITE.fuji.azimuth}°. This column stands in for the home page text.
           </p>
-          <div className="mt-6 flex gap-5 text-foreground">
-            <button type="button" onClick={flip} className="cursor-pointer underline underline-offset-4">
+          <div className="mt-stack-lg flex gap-stack-md text-foreground">
+            <button type="button" onClick={flip} className="cursor-pointer underline underline-offset-2">
               light / dark
             </button>
-            <button type="button" onClick={() => setPalette((p) => (p === "warm" ? "mono" : "warm"))} className="cursor-pointer underline underline-offset-4">
+            <button type="button" onClick={() => setPalette((p) => (p === "warm" ? "mono" : "warm"))} className="cursor-pointer underline underline-offset-2">
               {palette === "warm" ? "warm sun" : "1-bit"}
             </button>
           </div>
           {[0, 1, 2].map((s) => (
-            <section key={s} className="mt-10">
-              <h2 className="pb-1 font-medium text-foreground">Section {s + 1}</h2>
+            <section key={s} className="mt-stack-xl">
+              <h2 className="pb-stack-xs font-medium text-foreground">Section {s + 1}</h2>
               <ul>
                 {rows.map((r) => (
-                  <li key={r} className="grid grid-cols-[112px_minmax(0,1fr)] items-center gap-x-5 py-3">
-                    <div className="aspect-video rounded-[6px] bg-[#d9d9d9] dark:bg-[#2a2a2a]" />
-                    <div className="flex flex-col leading-normal">
+                  <li key={r} className="grid grid-cols-4 items-center gap-x-stack-md py-stack-sm">
+                    <div className="aspect-video bg-muted" />
+                    <div className="col-span-3 flex flex-col text-label">
                       <span className="text-foreground">{r}</span>
                       <span>A line of description that sits over the mountain.</span>
                     </div>
@@ -74,8 +74,8 @@ export default function KitadakePreview() {
               </ul>
             </section>
           ))}
-          <p className="mt-12 text-sm">
-            <a href={SITE.credit.href} target="_blank" rel="noreferrer noopener" className="underline underline-offset-4">
+          <p className="mt-stack-xl text-label">
+            <a href={SITE.credit.href} target="_blank" rel="noreferrer noopener" className="underline underline-offset-2">
               {SITE.credit.text}
             </a>
           </p>

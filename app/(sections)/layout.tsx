@@ -1,7 +1,11 @@
-import { PageShell, SectionsNav } from "@/components/site-header"
+import { PageShell } from "@/components/site-header"
 
-// Experience and projects share this shell so the header and tabs stay mounted
-// when switching between them; only the page content below swaps.
+// Projects, Experience and Writing share this shell so the header stays mounted when switching
+// between them; only the content below swaps.
 export default function SectionsLayout({ children }: { children: React.ReactNode }) {
-  return <PageShell nav={<SectionsNav />}>{children}</PageShell>
+  return (
+    <PageShell>
+      <div className="mt-stack-lg">{children}</div>
+    </PageShell>
+  )
 }

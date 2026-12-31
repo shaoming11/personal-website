@@ -43,9 +43,9 @@ function SunClock({ hours, live, onChange, onReset }: { hours: number; live: boo
   const sy = 32 - 23 * Math.cos(a)
   const up = sunAt(hours).elevation > 0
   // Only where the margin beside the text column has room for it. On narrower screens it would cover
-  // the slideshow caption, so the page shows the terrain credit under the slideshow instead.
+  // the projects, so the page shows the terrain credit under them instead.
   return (
-    <div className="pointer-events-none fixed right-3 bottom-3 z-40 hidden flex-col items-end gap-1.5 text-foreground lg:flex" style={{ fontSize: 12, lineHeight: 1.3 }}>
+    <div className="pointer-events-none fixed right-dock bottom-dock z-(--z-dock) hidden flex-col items-end gap-stack-xs text-micro text-foreground lg:flex">
       {/* what the picture is: the story shows on hover, on keyboard focus, or on a tap */}
       <div className="group pointer-events-auto relative">
         <button
@@ -54,20 +54,19 @@ function SunClock({ hours, live, onChange, onReset }: { hours: number; live: boo
           aria-describedby="kitadake-about"
           onClick={() => setOpen((o) => !o)}
           onBlur={() => setOpen(false)}
-          className="cursor-help rounded-[10px] bg-background/85 px-3 py-1.5 text-muted-foreground underline decoration-dotted underline-offset-4 backdrop-blur-sm hover:text-foreground"
+          className="cursor-help bg-background/85 px-stack-sm py-stack-xs text-muted-foreground underline decoration-dotted underline-offset-4 backdrop-blur-sm hover:text-foreground"
         >
           what am i looking at?
         </button>
         <p
           id="kitadake-about"
           role="tooltip"
-          className={`absolute right-0 bottom-full mb-2 w-[min(280px,calc(100vw-24px))] rounded-[10px] border border-foreground/15 bg-background px-3.5 py-3 text-pretty text-foreground shadow-lg transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 motion-reduce:transition-none ${open ? "visible opacity-100" : "invisible opacity-0"}`}
-          style={{ fontSize: 13, lineHeight: 1.55 }}
+          className={`absolute right-0 bottom-full mb-stack-xs w-note border border-foreground/15 bg-background p-stack-sm text-pretty text-caption text-foreground shadow-lg transition-opacity duration-(--duration-quick) group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 motion-reduce:transition-none ${open ? "visible opacity-100" : "invisible opacity-0"}`}
         >
           This is Mount Kitadake, 3,193 m, the second-highest peak in Japan. In the summer, a couple of friends and I decided to climb it. It was an 8-hour nonstop hike and I burned 2,000 calories. Hardest thing I&rsquo;ve ever done.
         </p>
       </div>
-      <div className="pointer-events-auto flex items-center gap-2.5 rounded-[10px] bg-background/85 py-1.5 pr-1.5 pl-3 backdrop-blur-sm select-none">
+      <div className="pointer-events-auto flex items-center gap-stack-xs bg-background/85 p-stack-xs backdrop-blur-sm select-none">
       <div className="flex flex-col items-end">
         <span className="tabular-nums">{clockText(hours)}</span>
         {live ? (
@@ -78,14 +77,12 @@ function SunClock({ hours, live, onChange, onReset }: { hours: number; live: boo
           </button>
         )}
         {/* required source credit for the elevation data */}
-        <a href={SITE.credit.href} target="_blank" rel="noreferrer noopener" title={SITE.credit.text} className="text-muted-foreground/70 hover:text-foreground" style={{ fontSize: 10 }}>
+        <a href={SITE.credit.href} target="_blank" rel="noreferrer noopener" title={SITE.credit.text} className="text-muted-foreground/70 hover:text-foreground">
           terrain: 国土地理院
         </a>
       </div>
       <svg
         ref={ref}
-        width="64"
-        height="64"
         viewBox="0 0 64 64"
         role="slider"
         tabIndex={0}
@@ -94,7 +91,7 @@ function SunClock({ hours, live, onChange, onReset }: { hours: number; live: boo
         aria-valuemax={24}
         aria-valuenow={Math.round(hours * 100) / 100}
         aria-valuetext={clockText(hours)}
-        className="cursor-grab touch-none rounded-full outline-offset-2 active:cursor-grabbing"
+        className="size-dial cursor-grab touch-none rounded-full outline-offset-2 active:cursor-grabbing"
         onPointerDown={(e) => {
           dragging.current = true
           e.currentTarget.setPointerCapture(e.pointerId)
@@ -117,7 +114,7 @@ function SunClock({ hours, live, onChange, onReset }: { hours: number; live: boo
           return <line key={h} x1={32 + 27 * Math.sin(t)} y1={32 - 27 * Math.cos(t)} x2={32 + 30 * Math.sin(t)} y2={32 - 30 * Math.cos(t)} stroke="currentColor" strokeOpacity="0.7" strokeWidth="1" />
         })}
         {/* the sun: filled while it is up, an outline at night */}
-        <circle cx={sx} cy={sy} r="5" fill={up ? "#e8964a" : "var(--background)"} stroke={up ? "#e8964a" : "currentColor"} strokeWidth="1.3" />
+        <circle cx={sx} cy={sy} r="5" fill={up ? "var(--sun)" : "var(--background)"} stroke={up ? "var(--sun)" : "currentColor"} strokeWidth="1.3" />
       </svg>
       </div>
     </div>
@@ -129,7 +126,6 @@ function cssRgb(value: string): [number, number, number] {
   const c = document.createElement("canvas")
   c.width = c.height = 1
   const x = c.getContext("2d", { willReadFrequently: true })!
-  x.fillStyle = "#000"
   x.fillStyle = value
   x.fillRect(0, 0, 1, 1)
   const d = x.getImageData(0, 0, 1, 1).data
@@ -189,7 +185,10 @@ export function KitadakeBackground({ className = "", freezeAt, label = true, clo
         draw(seconds, ease)
         const note = noteRef.current
         const at = eng.project(SITE.fuji.azimuth, SITE.fuji.elevation)
-        if (note) note.style.transform = at ? `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` : "translate(-999px, -999px)"
+        // left out while Fuji is behind the text column, where the tiles would half cover it
+        const column = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--container-column"))
+        const clear = at && note && Math.abs(at.x - window.innerWidth / 2) > (column + note.firstElementChild!.clientWidth) / 2
+        if (note) note.style.transform = clear ? `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` : "translate(-999px, -999px)"
       }
       if (process.env.NODE_ENV !== "production") (window as unknown as { __kitadake: unknown }).__kitadake = eng
 
@@ -199,7 +198,7 @@ export function KitadakeBackground({ className = "", freezeAt, label = true, clo
         const body = getComputedStyle(document.body)
         const bg = root.getPropertyValue("--background").trim() || body.backgroundColor
         const fg = root.getPropertyValue("--foreground").trim() || body.color
-        eng.setColors(cssRgb(bg), cssRgb(fg))
+        eng.setColors(cssRgb(bg), cssRgb(fg), cssRgb(root.getPropertyValue("--sun").trim()))
         eng.frame(now())
       }
       const fit = () => {
@@ -256,7 +255,10 @@ export function KitadakeBackground({ className = "", freezeAt, label = true, clo
   useEffect(() => {
     const eng = engineRef.current
     if (!eng || state !== "ready") return
-    eng.setOptions(opts)
+    // the quiet band behind the text is as wide as the page's column
+    const root = getComputedStyle(document.documentElement)
+    const token = (name: string, fallback: number) => parseFloat(root.getPropertyValue(name)) || fallback
+    eng.setOptions({ ...opts, column: options.column ?? token("--container-column", opts.column), cell: options.cell ?? token("--dither-cell", opts.cell) })
     eng.frame()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, state])
@@ -280,7 +282,7 @@ export function KitadakeBackground({ className = "", freezeAt, label = true, clo
   return (
     <>
     {clock && hour === undefined && nowHours !== null && <SunClock hours={hours} live={picked === null} onChange={setPicked} onReset={() => setPicked(null)} />}
-    <div aria-hidden="true" className={`pointer-events-none fixed top-0 left-0 z-0 h-lvh w-full ${className}`}>
+    <div aria-hidden="true" className={`pointer-events-none fixed top-0 left-0 z-(--z-behind) h-lvh w-full ${className}`}>
       {state === "fallback" && (
         <>
           <div className="absolute inset-0 bg-[url(/kitadake/still-light.png)] bg-cover bg-center dark:hidden" />
@@ -288,13 +290,13 @@ export function KitadakeBackground({ className = "", freezeAt, label = true, clo
         </>
       )}
       {label && (
-        <div ref={noteRef} className="absolute top-0 left-0 z-[1] text-foreground" style={{ transform: "translate(-999px, -999px)", opacity: state === "ready" ? 0.9 : 0 }}>
+        <div ref={noteRef} className="absolute top-0 left-0 z-(--z-content) text-foreground" style={{ transform: "translate(-999px, -999px)", opacity: state === "ready" ? 0.9 : 0 }}>
           {/* the arrow tip sits a few px above the summit; the word sits right above the arrow */}
-          <div className="absolute bottom-[6px] left-0 flex -translate-x-1/2 flex-col items-center">
-            <span className={`${labelClassName} -rotate-6 whitespace-nowrap`} style={{ fontSize: 34, lineHeight: 1 }}>
+          <div className="absolute bottom-stack-xs left-0 flex -translate-x-1/2 flex-col items-center">
+            <span className={`${labelClassName} -rotate-6 whitespace-nowrap text-hand`}>
               fuji!
             </span>
-            <svg width="26" height="40" viewBox="0 0 26 40" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5">
+            <svg width="26" height="40" viewBox="0 0 26 40" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="mt-stack-2xs">
               <path d="M15 2c-5 9-6 20-2.5 35" />
               <path d="M6.5 29.5 12.6 37.4 16.8 28" />
             </svg>
@@ -303,7 +305,7 @@ export function KitadakeBackground({ className = "", freezeAt, label = true, clo
       )}
       <canvas
         ref={canvasRef}
-        className={`absolute inset-0 size-full ${freezeAt === undefined ? "transition-opacity duration-700 motion-reduce:transition-none" : ""}`}
+        className={`absolute inset-0 size-full ${freezeAt === undefined ? "transition-opacity duration-(--duration-reveal) motion-reduce:transition-none" : ""}`}
         style={{ opacity: state === "ready" ? 1 : 0, imageRendering: "pixelated" }}
       />
     </div>

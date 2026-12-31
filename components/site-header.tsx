@@ -5,7 +5,6 @@ import { createPortal } from "react-dom"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { email, navItems } from "@/lib/data"
-import { fs } from "@/lib/utils"
 
 // `rest` keeps a faint underline showing before hover, as the home page's links do.
 export function EmailButton({ rest = false }: { rest?: boolean } = {}) {
@@ -50,14 +49,11 @@ export function EmailButton({ rest = false }: { rest?: boolean } = {}) {
         createPortal(
           <span
             aria-hidden="true"
-            className="pointer-events-none fixed z-50 border border-foreground bg-background px-2 text-foreground"
+            className="pointer-events-none fixed z-(--z-overlay) border border-foreground bg-background px-stack-xs text-caption text-foreground"
             style={{
               // Flip to the cursor's left near the right edge so the box isn't clipped.
               ...(pos.x + 100 > window.innerWidth ? { right: window.innerWidth - pos.x + 14 } : { left: pos.x + 14 }),
               top: pos.y + 14,
-              fontFamily: "var(--font-hanken), system-ui, -apple-system, sans-serif",
-              fontSize: fs(13),
-              lineHeight: 1.8,
             }}
           >
             Copied!
@@ -68,22 +64,14 @@ export function EmailButton({ rest = false }: { rest?: boolean } = {}) {
   )
 }
 
-export function BackLink() {
-  return (
-    <Link href="/" className="inline-flex items-center gap-[calc(var(--text-scale)*10px)] text-muted-foreground hover:text-foreground">
-      <svg aria-hidden="true" style={{ width: fs(16), height: fs(16) }} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 8H2M7 3 2 8l5 5" />
-      </svg>
-      <span className="trace-underline">About</span>
-    </Link>
-  )
-}
-
 type Bar = { left: number; top: number; width: number }
 
-export function SectionsNav() {
+// The top of every page: my name, which leads home, and the pages, with the current one underlined.
+function SiteHeader() {
   const pathname = usePathname()
-  const rowRef = useRef<HTMLDivElement>(null)
+  // Only the home page is about the name, so only there is it the heading.
+  const Name = pathname === "/" ? "h1" : "p"
+  const rowRef = useRef<HTMLElement>(null)
   const labelRefs = useRef<Record<string, HTMLSpanElement | null>>({})
   const [bar, setBar] = useState<Bar | null>(null)
   // Off for the first placement so the bar doesn't slide in from the corner on load.
@@ -112,9 +100,9 @@ export function SectionsNav() {
   }, [])
 
   return (
-    <nav aria-label="Sections" className="flex flex-col items-start">
-      <BackLink />
-      <div ref={rowRef} className="relative flex flex-wrap gap-x-stack-md">
+    <header className="flex flex-wrap items-baseline justify-between gap-x-stack-lg gap-y-stack-xs">
+      <Name className="text-title text-foreground">{pathname === "/" ? "Shaoming Wu" : <Link href="/">Shaoming Wu</Link>}</Name>
+      <nav ref={rowRef} aria-label="Pages" className="relative flex gap-x-stack-md">
         {navItems.map((item) => {
           const active = pathname === item.href
           return (
@@ -122,13 +110,13 @@ export function SectionsNav() {
               key={item.id}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`transition-colors duration-300 ${active ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              className={`${active ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
             >
               <span
                 ref={(el) => {
                   labelRefs.current[item.id] = el
                 }}
-                className="pb-[2px]"
+                className="pb-stack-2xs"
               >
                 {item.label}
               </span>
@@ -138,34 +126,23 @@ export function SectionsNav() {
         {bar && (
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute left-0 h-px bg-foreground ${slide ? "transition-[transform,width] duration-[450ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none" : ""}`}
+            className={`pointer-events-none absolute left-0 h-px bg-foreground ${slide ? "transition-[transform,width] duration-(--duration-trace) ease-trace motion-reduce:transition-none" : ""}`}
             style={{ top: bar.top, width: bar.width, transform: `translateX(${bar.left}px)` }}
           />
         )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   )
 }
 
-export function PageShell({
-  children,
-  nav,
-  mainClassName = "pt-page",
-  fit = false,
-}: {
-  children: React.ReactNode
-  nav?: React.ReactNode
-  mainClassName?: string
-  // Lock the page to one viewport (no scrolling) on screens big enough to fit it.
-  fit?: boolean
-}) {
+// Every page sits in this: the header and one centred column, the same width and margins everywhere.
+// `behind` is drawn under the column (the mountain on the home page).
+export function PageShell({ children, behind }: { children: React.ReactNode; behind?: React.ReactNode }) {
   return (
-    <div
-      className={`bg-background text-foreground ${fit ? "min-h-dvh lg:[@media(min-height:800px)]:h-dvh lg:[@media(min-height:800px)]:overflow-hidden" : "min-h-screen pb-page"}`}
-      style={{ fontFamily: "var(--font-hanken), system-ui, -apple-system, sans-serif", fontSize: fs(17), lineHeight: 2.4 }}
-    >
-      <main className={`mx-auto w-full max-w-[1020px] px-gutter ${mainClassName}`}>
-        {nav}
+    <div className="min-h-screen bg-background px-gutter text-body text-muted-foreground">
+      {behind}
+      <main className="relative z-(--z-content) mx-auto w-full max-w-column py-page">
+        <SiteHeader />
         {children}
       </main>
     </div>

@@ -176,6 +176,7 @@ export function createKitadake(canvas: HTMLCanvasElement, initial: Partial<Kitad
   let loaded = false
   let bg: RGB = [1, 1, 1]
   let ink: RGB = [0, 0, 0]
+  let sunc: RGB = [1, 1, 1]
   let dpr = 1
   let cssW = 1
   let cssH = 1
@@ -238,9 +239,7 @@ export function createKitadake(canvas: HTMLCanvasElement, initial: Partial<Kitad
     gl!.uniform2f(U("texel"), 1 / PANO.width, 1 / PANO.panelHeight)
     gl!.uniform3f(U("bg"), bg[0], bg[1], bg[2])
     gl!.uniform3f(U("ink"), ink[0], ink[1], ink[2])
-    // evening sun: amber on a dark page, a deeper burnt orange on a light one
-    if (dark) gl!.uniform3f(U("sunc"), 0.96, 0.62, 0.3)
-    else gl!.uniform3f(U("sunc"), 0.83, 0.42, 0.16)
+    gl!.uniform3f(U("sunc"), sunc[0], sunc[1], sunc[2])
     gl!.drawArrays(gl!.TRIANGLES, 0, 3)
   }
 
@@ -248,8 +247,9 @@ export function createKitadake(canvas: HTMLCanvasElement, initial: Partial<Kitad
     ready,
     resize,
     frame,
-    // page background and text colour as sRGB bytes
-    setColors(b: RGB, i: RGB) {
+    // page background, text and evening sun colours as sRGB bytes
+    setColors(b: RGB, i: RGB, s: RGB) {
+      sunc = [s[0] / 255, s[1] / 255, s[2] / 255]
       bg = [b[0] / 255, b[1] / 255, b[2] / 255]
       ink = [i[0] / 255, i[1] / 255, i[2] / 255]
     },

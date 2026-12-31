@@ -5,23 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), 'Geist Fallback';
+  --font-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
   --font-onest: var(--font-onest), 'Onest', sans-serif;
   --font-roboto-mono: var(--font-roboto-mono), 'Roboto Mono', ui-monospace, monospace;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -39,6 +26,9 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-foreground: var(--foreground);
+  --color-sun: var(--sun);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
   --color-background: var(--background);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -49,26 +39,74 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Spacing scale. Smaller steps bind tighter: a card's title to its blurb (2xs),
-   media to caption (sm), a heading to its content (xs/md), sibling blocks (lg),
-   grid rows (xl). The larger steps flex with the viewport so phones stay compact.
-   Use as Tailwind utilities: mt-stack-md, gap-x-stack-lg, px-gutter, mt-page. */
-@theme {
-  --spacing-stack-2xs: 2px;
-  --spacing-stack-xs: 8px;
-  --spacing-stack-sm: 12px;
-  --spacing-stack-md: 20px;
-  --spacing-stack-lg: clamp(24px, 3vw, 32px);
-  --spacing-stack-xl: clamp(36px, 5vw, 56px);
-  --spacing-gutter: clamp(20px, 3.2vw, 40px);
-  --spacing-page: clamp(32px, 6vh, 80px);
+/* ── Design tokens ──────────────────────────────────────────────────────────
+   Every size, space, colour and curve on the site comes from here; DESIGN.md says when to use
+   which. `npm run check:tokens` fails on raw values in pages and components. */
+@theme static {
+  /* Layout: one centred column, the same width on every page (max-w-column). */
+  --container-column: 600px;
+  --container-tile: 240px; /* narrowest a grid tile gets before the grid drops to one column */
+  --container-note: 280px; /* small pop-up notes */
+
+  /* Space, by relationship. Smaller steps bind tighter. The large steps flex with the window.
+     Use as mt-stack-md, gap-x-stack-lg, px-gutter, pt-page. */
+  --spacing-stack-2xs: 2px; /* a title and its blurb */
+  --spacing-stack-xs: 8px; /* parts of one control, links that wrap */
+  --spacing-stack-sm: 12px; /* a tile and its caption */
+  --spacing-stack-md: 20px; /* paragraphs, items in a row of links */
+  --spacing-stack-lg: clamp(24px, 3vw, 28px); /* one block and the next, grid columns */
+  --spacing-stack-xl: clamp(36px, 5vw, 48px); /* grid rows, sections */
+  --spacing-gutter: clamp(20px, 3.2vw, 40px); /* window edge to column */
+  --spacing-page: clamp(48px, 10vh, 88px); /* window top and bottom to content */
+  --spacing-tap: 44px; /* smallest touch target */
+  --spacing-dock: 12px; /* window edge to things pinned in a corner */
+  --spacing-year: 72px; /* the year column on the Writing page */
+  --color-pip: #fff; /* blended against the footage, so it has to be pure white */
+  --spacing-pip: 6px; /* the slideshow's page markers */
+  --spacing-dial: 64px; /* the sun clock */
+
+  /* Text, by role. In rem, so it follows the reader's browser setting. */
+  --text-title: 1.75rem; /* the page's name: one per page */
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 600;
+  --text-body: 0.9375rem; /* reading text and navigation */
+  --text-body--line-height: 1.75;
+  --text-label: 0.875rem; /* tile titles and blurbs, lists, filters */
+  --text-label--line-height: 1.6;
+  --text-caption: 0.8125rem; /* tags, pop-up notes */
+  --text-caption--line-height: 1.55;
+  --text-micro: 0.75rem; /* the clock and credits: nothing smaller */
+  --text-micro--line-height: 1.35;
+  --text-hand: 2.125rem; /* the handwritten note on the mountain */
+  --text-hand--line-height: 1;
+
+  /* Shape: every corner on the site is square */
+  --aspect-tile: 4 / 3;
+
+  /* Motion */
+  --ease-settle: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-trace: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --duration-quick: 200ms; /* colour changes, pop-ups */
+  --duration-trace: 450ms; /* underlines */
+  --duration-reveal: 700ms; /* pictures fading in */
+  --z-behind: 0; /* the mountain */
+  --z-content: 1;
+  --z-dock: 40;
+  --z-overlay: 50;
+  --dither-cell: 2px; /* one dot, everywhere the site dithers */
 }
 
 :root {
   color-scheme: light;
-  --text-scale: 0.88;
   --background: oklch(1 0 0);
   --foreground: #111111;
+  --sun: #d46b29; /* the one accent: evening light on the mountain and in every dithered picture */
+  --highlight: #fff000;
+  --highlight-foreground: #000000;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -85,24 +123,12 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
 }
 
 .dark {
   color-scheme: dark;
+  --sun: #f59e4d;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -121,24 +147,12 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
     color-scheme: dark;
+    --sun: #f59e4d;
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.205 0 0);
@@ -157,36 +171,25 @@
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
     --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
   }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    transition: background-color 200ms cubic-bezier(0.25, 1, 0.5, 1), color 200ms cubic-bezier(0.25, 1, 0.5, 1), border-color 200ms cubic-bezier(0.25, 1, 0.5, 1);
+    transition: background-color var(--duration-quick) var(--ease-settle), color var(--duration-quick) var(--ease-settle), border-color var(--duration-quick) var(--ease-settle);
   }
   body {
     @apply bg-background text-foreground;
   }
   html {
     @apply font-sans;
+    /* Keeps the column in the same place on pages with and without a scrollbar. */
+    scrollbar-gutter: stable;
   }
   ::selection {
-    background: #fff000;
-    color: #000;
+    background: var(--highlight);
+    color: var(--highlight-foreground);
   }
   :focus-visible {
     outline: 2px solid var(--foreground);
@@ -195,27 +198,50 @@
 }
 
 @layer utilities {
-  /* Film-grain overlay for gradient backdrops. The element needs position: relative. */
-  .grain::after {
+  /* A logo inside a line of text. In em so it follows whatever text it sits in. */
+  .inline-icon {
+    display: inline-block;
+    width: 1.05em;
+    height: 1.05em;
+    margin-right: 0.35em;
+    object-fit: contain;
+    vertical-align: -0.17em;
+  }
+
+  .link-icon {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+  }
+  /* A bigger touch target round something small, without moving anything. */
+  .tap-area {
+    position: relative;
+  }
+  .tap-area::after {
     content: "";
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    opacity: 0.9;
-    mix-blend-mode: overlay;
+    inset: calc(var(--spacing-stack-xs) * -1);
+  }
+
+  /* Tiles in two columns, one when the column is too narrow for two. */
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--container-tile), 100%), 1fr));
+    column-gap: var(--spacing-stack-lg);
+    row-gap: var(--spacing-stack-xl);
   }
 
   /* Underline that draws left to right when the enclosing link/button is hovered or focused.
      Put it on a span inside the link so icons and padding stay out of the line.
-     Add .trace-rest to keep a faint underline showing at rest. */
+     Add .trace-rest to keep a faint underline showing at rest, .trace-on to keep it drawn. */
   .trace-underline {
     padding-bottom: 2px;
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;
     background-position: 0 100%;
     background-size: 0% 1px;
-    transition: background-size 450ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition: background-size var(--duration-trace) var(--ease-trace);
   }
   .trace-underline.trace-rest {
     background-image:
@@ -224,6 +250,7 @@
     background-position: 0 100%, 0 100%;
     background-size: 0% 1px, 100% 1px;
   }
+  .trace-underline.trace-on,
   :is(a, button):is(:hover, :focus-visible) .trace-underline {
     background-size: 100% 1px;
   }

@@ -68,7 +68,7 @@ export default function RootLayout({
           })();
         `}} />
       </head>
-      <body className="antialiased" style={{ fontFamily: "var(--font-hanken), system-ui, sans-serif" }}>
+      <body className="font-sans antialiased">
         <SmoothScroll />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

@@ -1,59 +1,17 @@
-import Image from "next/image"
-import Link from "next/link"
+import type { Metadata } from "next"
+import { ProjectTile } from "@/components/project-tile"
 import { projects } from "@/lib/data"
-import { fs } from "@/lib/utils"
+
+export const metadata: Metadata = {
+  title: "Projects · Shaoming Wu",
+}
 
 export default function ProjectsPage() {
   return (
-    <>
-      <div
-        className="mt-stack-md grid gap-x-stack-lg gap-y-stack-xl"
-        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", fontSize: fs(16), lineHeight: 1.6 }}
-      >
-        {projects.map((item) => {
-          const href = item.expand || item.github || item.demo
-          const external = href?.startsWith("http")
-
-          const card = (
-            <article className="flex flex-col gap-stack-sm">
-              {item.image ? (
-                <div className="w-full overflow-hidden border-b-2 border-foreground">
-                  <Image
-                    src={item.image}
-                    alt={`${item.title} preview`}
-                    width={800}
-                    height={533}
-                    unoptimized={item.image.endsWith(".gif")}
-                    className="aspect-4/3 w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.04]"
-                  />
-                </div>
-              ) : (
-                <div aria-hidden="true" className="aspect-4/3 w-full border-b-2 border-foreground bg-[#f4f4f4] dark:bg-[#1c1c1c]" />
-              )}
-              <div className="flex flex-col items-start gap-stack-2xs">
-                <span className="trace-underline text-foreground">
-                  <strong>{item.title}</strong>
-                </span>
-                <p className="text-muted-foreground text-pretty">{item.description}</p>
-              </div>
-            </article>
-          )
-
-          if (!href) return <div key={item.id}>{card}</div>
-
-          return (
-            <Link
-              key={item.id}
-              href={href}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noreferrer noopener" : undefined}
-              className="group"
-            >
-              {card}
-            </Link>
-          )
-        })}
-      </div>
-    </>
+    <div className="tile-grid">
+      {projects.map((project) => (
+        <ProjectTile key={project.id} project={project} />
+      ))}
+    </div>
   )
 }
